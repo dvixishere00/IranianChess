@@ -278,7 +278,8 @@ async function local(action, body) {
 }
 async function api(action, body = {}) {
   if (offline) return local(action, body);
-  const apiRoot = (window.CHESS_API_BASE || '').replace(/\\/$/, '') + '/';\n  const r = await fetch(apiRoot + 'api/' + action, {method: 'POST', body: JSON.stringify({...body, token})});
+  const apiRoot = (window.CHESS_API_BASE || '').replace(/\\/$/, '') + '/';
+  const r = await fetch(apiRoot + 'api/' + action, {method: 'POST', body: JSON.stringify({...body, token})});
   const d = await r.json().catch(() => ({error: 'Server problem. Try again.'}));
   if (r.ok && d.error) throw new Error(d.error);
   if (r.status === 401) signedOut();
